@@ -1,0 +1,6 @@
+{
+  "TipJarModule": {
+    "token": "REPLACE_WITH_THE_ERC20_TOKEN_ADDRESS",
+    "feeBps": 100
+  }
+}

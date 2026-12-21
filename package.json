@@ -1,0 +1,44 @@
+{
+  "name": "contract-integration-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Solidity TipJar (ERC-20 deposits, capped fee, pausable, reentrancy-safe) with Hardhat 3 tests and a typed viem SDK with readable error decoding. HyperEVM testnet deploy notes.",
+  "license": "MIT",
+  "author": "thebroje",
+  "engines": {
+    "node": ">=22.10"
+  },
+  "workspaces": [
+    "packages/sdk"
+  ],
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test nodejs",
+    "coverage": "hardhat test nodejs --coverage",
+    "gas": "hardhat test nodejs --gas-stats",
+    "abi:export": "node scripts/export-abi.mjs",
+    "abi:check": "node scripts/export-abi.mjs --check",
+    "sdk:test": "npm test -w @contract-integration-kit/sdk",
+    "typecheck": "tsc --noEmit && npm run typecheck -w @contract-integration-kit/sdk",
+    "deploy:local": "hardhat ignition deploy ignition/modules/Demo.ts",
+    "deploy:testnet": "hardhat ignition deploy ignition/modules/Demo.ts --network hyperevmTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.11",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.1.6",
+    "@nomicfoundation/hardhat-keystore": "^3.1.3",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "^3.1.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@nomicfoundation/hardhat-verify": "^3.1.6",
+    "@nomicfoundation/hardhat-viem": "^3.1.1",
+    "@nomicfoundation/hardhat-viem-assertions": "^3.1.6",
+    "@nomicfoundation/ignition-core": "^3.1.13",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@types/node": "^24.19.5",
+    "hardhat": "^3.25.0",
+    "typescript": "~6.0.3",
+    "viem": "^2.58.14"
+  }
+}

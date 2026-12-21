@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Compile, test and SDK test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Compile contracts
+        run: npx hardhat compile
+      - name: Check the SDK ABI matches the artifacts
+        run: npm run abi:check
+      - run: npm run typecheck
+      - name: Contract and SDK integration tests (Hardhat)
+        run: npm test
+      - name: SDK unit tests (Vitest)
+        run: npm run sdk:test

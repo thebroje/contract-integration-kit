@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# Hardhat build output
+artifacts/
+cache/
+coverage/
+
+# Ignition records of local (chain 31337) deployments; testnet records can be committed
+ignition/deployments/chain-31337/
+
+# environment files: keys are read from environment variables at run time, never from files
+.env*
+
+# tooling and OS files
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store

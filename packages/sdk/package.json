@@ -1,0 +1,25 @@
+{
+  "name": "@contract-integration-kit/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed viem helpers for the TipJar contract: reads, deposit with allowance check, withdraw, amount helpers and readable custom-error decoding.",
+  "license": "MIT",
+  "author": "thebroje",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "viem": "^2.58.14"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "viem": "^2.58.14"
+  }
+}
